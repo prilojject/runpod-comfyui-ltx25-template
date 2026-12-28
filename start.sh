@@ -12,8 +12,11 @@ PORT="${COMFYUI_PORT:-8188}"
 MODEL_REPO="${MODEL_REPO:-caohoangkha99/ltx2.5-model-image-to-video}"
 MODEL_REVISION="${MODEL_REVISION:-main}"
 MODEL_FILES="${MODEL_FILES:-diffusion_models/ltx-2.5-22b-distilled-transformer-comfy-int8-convrot.safetensors text_encoders/gemma4-12b-with-proj-ltx-2.5-comfy-int8-convrot.safetensors vae/ltx-2.5-video-vae-bf16.safetensors vae/ltx-2.5-audio-vae-bf16.safetensors latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors}"
-# Optional prompt enhancer model (~5.2 GB), only needed if "prompt_enhance" is switched on in the workflow.
-DOWNLOAD_PROMPT_ENHANCER="${DOWNLOAD_PROMPT_ENHANCER:-false}"
+# Prompt enhancer model (~5.2 GB). Downloaded by default: ComfyUI v0.50.0 validates the optional
+# prompt-enhancer branch even when prompt_enhance is off, so without this file the preloaded
+# T2V/I2V workflows fail with "Value not in list". Set DOWNLOAD_PROMPT_ENHANCER=false to skip it
+# (then remove the enhancer nodes from the workflow before running).
+DOWNLOAD_PROMPT_ENHANCER="${DOWNLOAD_PROMPT_ENHANCER:-true}"
 ENHANCER_REPO="${ENHANCER_REPO:-Comfy-Org/gemma-4}"
 ENHANCER_FILE="text_encoders/gemma4_e2b_it_int8_convrot.safetensors"
 COMFY_EXTRA_ARGS="${COMFY_EXTRA_ARGS:-}"
