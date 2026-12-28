@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN git clone --depth 1 --branch "${COMFYUI_REF}" https://github.com/comfyanonymous/ComfyUI.git "$COMFYUI_DIR" \
     && cd "$COMFYUI_DIR" \
-    && pip install -r requirements.txt "huggingface_hub[hf_xet]>=0.34" \
+    && pip install --break-system-packages -r requirements.txt "huggingface_hub[hf_xet]>=0.34" \
     && rm -rf /root/.cache
 
 # Official ComfyUI LTX-2.5 workflow templates (comfyui-workflow-templates-json 0.1.168) + sample I2V image
